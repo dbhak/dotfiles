@@ -83,7 +83,13 @@
           kdePackages.qtmultimedia
           kdePackages.qtvirtualkeyboard
         ];
-        wayland.enable = true;
+        # weston (SDDM's wayland greeter backend) crashes on boot with this
+        # dual-GPU setup: "weston_drm_format_add_modifier: Assertion
+        # '!weston_drm_format_has_modifier(format, modifier)' failed", which
+        # kills the greeter and leaves a black screen while the service
+        # stays "active". The X11 greeter avoids weston entirely; it does
+        # not affect launching a Hyprland/Wayland session after login.
+        wayland.enable = false;
         theme = "sddm-astronaut-theme";
         settings = {
           Theme = {
