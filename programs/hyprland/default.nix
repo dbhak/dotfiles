@@ -5,6 +5,42 @@
   ...
 }: let
   mod = "ALT";
+
+  # The Dell AW3926QW also has OSD "esports" modes that drop resolution for
+  # more refresh. The monitor's own panel timing only changes when you flip
+  # it in the OSD - these profiles just make the GPU send a matching signal.
+  # Switch both sides together (see hypr-monitor-mode) or you'll get "input
+  # timing not supported" on the monitor.
+  monitorProfiles = {
+    # native 5k2k, bitdepth 10 needed for HDR; Hyprland auto-switches to HDR for fullscreen HDR apps
+    native = "DP-1,5120x2160@165,0x0,1.333333,bitdepth,10";
+    esports-uw = "DP-1,2560x1080@330,0x0,1";
+    esports-4k = "DP-1,3840x2160@165,0x0,1.333333";
+  };
+
+  hypr-monitor-mode = pkgs.writeShellScriptBin "hypr-monitor-mode" ''
+    set -euo pipefail
+    case "$1" in
+      native)
+        mode=${pkgs.lib.escapeShellArg monitorProfiles.native}
+        label="Native 5120x2160@165 - set monitor OSD to normal mode"
+        ;;
+      esports-uw)
+        mode=${pkgs.lib.escapeShellArg monitorProfiles.esports-uw}
+        label="Esports 2560x1080@330Hz - set monitor OSD to esports mode 1"
+        ;;
+      esports-4k)
+        mode=${pkgs.lib.escapeShellArg monitorProfiles.esports-4k}
+        label="Esports 3840x2160@165Hz - set monitor OSD to esports mode 2"
+        ;;
+      *)
+        echo "Usage: hypr-monitor-mode {native|esports-uw|esports-4k}" >&2
+        exit 1
+        ;;
+    esac
+    hyprctl keyword monitor "$mode"
+    noctalia msg notification-show "Monitor mode" "$label"
+  '';
 in {
   # Configuration stuff ...
   imports = [
@@ -13,6 +49,8 @@ in {
     ./gtk.nix
   ];
 
+  home.packages = [hypr-monitor-mode];
+
   wayland.windowManager.hyprland = {
     enable = true;
     xwayland.enable = true;
@@ -20,10 +58,8 @@ in {
       "$terminal" = "alacritty";
       "$fileManager" = "nemo";
 
-      # Dell AW3926QW 5k2k: native res at full refresh rate
       monitor = [
-        # bitdepth 10 needed for HDR; Hyprland auto-switches to HDR for fullscreen HDR apps
-        "DP-1,5120x2160@165,0x0,1.333333,bitdepth,10"
+        monitorProfiles.native
         ",preferred,auto,auto"
       ];
 
