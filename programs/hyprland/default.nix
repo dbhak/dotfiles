@@ -49,7 +49,7 @@ in {
     ./gtk.nix
   ];
 
-  home.packages = [hypr-monitor-mode];
+  home.packages = [hypr-monitor-mode pkgs.udiskie];
 
   wayland.windowManager.hyprland = {
     enable = true;
@@ -83,6 +83,7 @@ in {
       ];
       exec-once = [
         "hyprctl setcursor Bibata-Modern-Classic 24"
+        "udiskie"
       ];
     };
   };
