@@ -1,10 +1,8 @@
-{pkgs, lib, ...}: let
-  cockpitPodman = pkgs.callPackage ./cockpitPodman.nix {};
-in {
+{pkgs, lib, ...}: {
   environment.systemPackages = with pkgs; [
     cockpit # cockpit
-    sscg 
-    cockpitPodman
+    sscg
+    cockpit-podman
   ];
 
   services = {
