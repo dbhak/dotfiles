@@ -2,18 +2,15 @@
   environment.systemPackages = with pkgs; [
   ];
 
-  users.groups.hosting = {
-    gid = 900;
-  };
-
-  users.users."ak".extraGroups = ["hosting"];
-
+  # Crafty's container runs as a non-root user in the "root" group and relies
+  # on host-mounted dirs being group "root" + setgid so it can write to them.
+  # See: https://docs.craftycontrol.com/pages/getting-started/installation/docker/
   systemd.tmpfiles.rules = [
-    "d /config/crafty/backups 0775 - hosting - -"
-    "d /config/crafty/logs 0775 - hosting - -"
-    "d /config/crafty/servers 0775 - hosting - -"
-    "d /config/crafty/config 0775 - hosting - -"
-    "d /config/crafty/import 0775 - hosting - -"
+    "d /config/crafty/backups 2775 ak root - -"
+    "d /config/crafty/logs 2775 ak root - -"
+    "d /config/crafty/servers 2775 ak root - -"
+    "d /config/crafty/config 2775 ak root - -"
+    "d /config/crafty/import 2775 ak root - -"
   ];
 
   # Enable Podman
