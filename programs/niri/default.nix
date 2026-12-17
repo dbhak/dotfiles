@@ -8,7 +8,8 @@
 in {
   # Configuration stuff ...
   imports = [
-    ./noctalia.nix
+    ../noctalia
+    ../luciole
     ./keybinds.nix
     ./gtk.nix
   ];
@@ -18,7 +19,7 @@ in {
     xwayland.enable = true;
     settings = {
       "$terminal" = "alacritty";
-      "$fileManager" = "nemo";
+      "$fileManager" = "luciole";
 
       animations = {
         enabled = false;

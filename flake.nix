@@ -24,6 +24,16 @@
       url = "github:noctalia-dev/noctalia";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    noctalia-greeter = {
+      url = "github:noctalia-dev/noctalia-greeter";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    # Not following our nixpkgs here on purpose: luciole requires
+    # wayland-protocols >=1.49 (newer than our nixos-26.05 pin has), and
+    # using its own nixpkgs pin lets us hit its Cachix binary cache below.
+    luciole.url = "github:noctalia-dev/luciole";
   };
 
   outputs = {

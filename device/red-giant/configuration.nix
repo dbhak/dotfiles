@@ -14,6 +14,7 @@
     # /etc/nixos/hardware-configuration.nix
     ../common.nix
     ../../programs/claude-code
+    ../../programs/noctalia-greeter
   ];
 
   environment.systemPackages = [
@@ -74,32 +75,11 @@
 
   services = {
     mullvad-vpn.enable = true;
-    displayManager = {
-      defaultSession = "hyprland";
 
-      sddm = {
-        enable = true; # Enable SDDM.
-        package = pkgs.kdePackages.sddm;
-        extraPackages = with pkgs; [
-          kdePackages.qtsvg
-          kdePackages.qtmultimedia
-          kdePackages.qtvirtualkeyboard
-        ];
-        # weston (SDDM's wayland greeter backend) crashes on boot with this
-        # dual-GPU setup: "weston_drm_format_add_modifier: Assertion
-        # '!weston_drm_format_has_modifier(format, modifier)' failed", which
-        # kills the greeter and leaves a black screen while the service
-        # stays "active". The X11 greeter avoids weston entirely; it does
-        # not affect launching a Hyprland/Wayland session after login.
-        wayland.enable = false;
-        theme = "sddm-astronaut-theme";
-        settings = {
-          Theme = {
-            CursorTheme = "Bibata-Modern-Ice";
-          };
-        };
-      };
-    };
+    # SDDM is disabled (not uninstalled - see the sddm-astronaut-theme
+    # package above) in favour of noctalia-greeter, enabled via the
+    # ../../programs/noctalia-greeter import above.
+    displayManager.sddm.enable = false;
     # desktopManager.gnome.enable = true;
 
     xserver = {
