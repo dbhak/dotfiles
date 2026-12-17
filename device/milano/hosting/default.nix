@@ -1,6 +1,4 @@
-{pkgs, ...}: let
-  cockpitPodman = pkgs.callPackage ./cockpitPodman.nix {};
-in {
+{pkgs, ...}: {
   environment.systemPackages = with pkgs; [
   ];
 
@@ -24,7 +22,7 @@ in {
 
   virtualisation.oci-containers.containers = {
     crafty = {
-      image = "arcadiatechnology/crafty-4:latest";
+      image = "registry.gitlab.com/crafty-controller/crafty-4:latest";
       ports = [
         "8443:8443"
         "8123:8123"
@@ -44,4 +42,13 @@ in {
       autoStart = true;
     };
   };
+
+  networking.firewall.allowedTCPPorts = [8443 8123];
+  networking.firewall.allowedUDPPorts = [19132];
+  networking.firewall.allowedTCPPortRanges = [
+    {
+      from = 25500;
+      to = 25600;
+    }
+  ];
 }
