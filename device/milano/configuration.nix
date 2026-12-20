@@ -18,7 +18,8 @@
     ./krusader.nix
 
     ./hosting
-    
+
+    ./secrets.nix
   ];
 
   # Useful other development tools

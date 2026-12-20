@@ -1,0 +1,15 @@
+keys:
+  # Admin key: dedicated age keypair for ak, used to edit/encrypt secrets
+  # from a workstation. Private half lives at ~/.config/sops/age/keys.txt
+  # (sops's default SOPS_AGE_KEY_FILE location) and is NOT checked in.
+  - &admin_ak age1cfsmvhqzm0asygx66evfvkazyadfj4236a3ygtn9mqj46484mqdqg3l9cn
+  # Host key for milano: derived from /etc/ssh/ssh_host_ed25519_key.pub via
+  # ssh-to-age, so milano can decrypt its own secrets at activation.
+  - &host_milano age1rh3lpzm80tht32hwn87qpyvfyd5cj24pha36vcvn22mm6pa7f96q3pam2d
+
+creation_rules:
+  - path_regex: secrets/milano/.*\.yaml$
+    key_groups:
+      - age:
+          - *admin_ak
+          - *host_milano

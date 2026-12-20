@@ -1,4 +1,8 @@
-{pkgs, ...}: {
+{
+  pkgs,
+  config,
+  ...
+}: {
   environment.systemPackages = with pkgs; [
   ];
 
@@ -36,6 +40,13 @@
         "/config/crafty/config:/crafty/app/config"
         "/config/crafty/import:/crafty/import"
       ];
+      autoStart = true;
+    };
+
+    playit = {
+      image = "ghcr.io/playit-cloud/playit-agent:2.1";
+      extraOptions = ["--network=host"];
+      environmentFiles = [config.sops.templates."playit.env".path];
       autoStart = true;
     };
   };
